@@ -1,7 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://skillsync-database.c8fui4oca2gt.us-east-1.rds.amazonaws.com:5432/postgres
-    username: postgres
+    # Use RDS_* env vars set in Elastic Beanstalk (see .ebextensions or EB Console)
+    url: jdbc:postgresql://${RDS_HOSTNAME:localhost}:${RDS_PORT:5432}/${RDS_DB_NAME:postgres}?sslmode=require
+    username: ${RDS_USERNAME:postgres}
     password: ${RDS_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
