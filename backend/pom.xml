@@ -28,8 +28,19 @@
     </scm>
     <properties>
         <java.version>17</java.version>
-        <testcontainers.version>1.19.8</testcontainers.version>
+        <testcontainers.version>1.19.7</testcontainers.version>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>${testcontainers.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -110,14 +121,6 @@
             <artifactId>h2</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- Testcontainers BOM -->
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>bom</artifactId>
-            <version>${testcontainers.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
@@ -186,28 +189,23 @@
                     </excludes>
                 </configuration>
             </plugin>
-            <!-- Sentry Maven Plugin for source context -->
+            <!-- Sentry Maven Plugin: run with -Psentry when SENTRY_AUTH_TOKEN is set -->
             <plugin>
                 <groupId>io.sentry</groupId>
                 <artifactId>sentry-maven-plugin</artifactId>
                 <version>0.9.0</version>
                 <extensions>true</extensions>
                 <configuration>
-                    <!-- for showing output of sentry-cli -->
                     <debugSentryCli>true</debugSentryCli>
                     <org>skillsync-5s</org>
                     <project>java-spring-boot</project>
-                    <!-- provide your auth token via SENTRY_AUTH_TOKEN environment variable -->
                     <authToken>${env.SENTRY_AUTH_TOKEN}</authToken>
                 </configuration>
                 <executions>
                     <execution>
+                        <id>uploadSourceBundle</id>
+                        <phase>none</phase>
                         <goals>
-                            <!--
-                            Generates a JVM (Java, Kotlin, etc.) source bundle and uploads your source code to Sentry.
-                            This enables source context, allowing you to see your source
-                            code as part of your stack traces in Sentry.
-                            -->
                             <goal>uploadSourceBundle</goal>
                         </goals>
                     </execution>

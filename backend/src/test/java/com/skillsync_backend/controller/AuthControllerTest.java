@@ -41,7 +41,6 @@ class AuthControllerTest {
         mockAuthResponse = new AuthResponse();
         mockAuthResponse.setToken("mock-jwt-token");
         mockAuthResponse.setEmail("test@example.com");
-        mockAuthResponse.setId(1L);
     }
 
     @Test

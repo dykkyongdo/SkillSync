@@ -213,5 +213,5 @@ Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une pull reques
 
 **Documentation Supplémentaire :**
 - [README Principal](./README.md) - Documentation complète en anglais
-- [Guide de Tests](./TESTING.md) - Configuration complète des tests et meilleures pratiques
+f- [Guide de Tests](./TESTING.md) - Configuration complète des tests et meilleures pratiques
 - [README Frontend](./frontend/README.md) - Guide de configuration et développement frontend
